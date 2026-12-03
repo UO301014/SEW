@@ -141,34 +141,41 @@ class Svg(object):
 class EtapaAltimetria:
     """
     Lee etapaEsquema.xml mediante expresiones XPath y dibuja el perfil de
-    altimetría de la etapa (distancia en el eje X, altitud en el eje Y),
-    al estilo del libro de ruta: perfil relleno, hitos con su nombre en
-    vertical, marcas de salida (S) y meta (M) y desnivel positivo acumulado
+    altimetría de la etapa con el estilo de las altimetrías oficiales de
+    La Vuelta: línea verde fina con relleno claro (naranja/rojo en las rampas),
+    cuadrícula discontinua cada 50 m, líneas de salida y meta con sus escudos
+    (S y M), nombres de salida y meta en vertical y los hitos rotulados
     """
 
     # Dimensiones del lienzo y márgenes (en píxeles)
     ANCHO = 1000
-    ALTO = 560
+    ALTO = 400
     ANCHO_VISIBLE = 640       # ancho con el que se muestra en la web
-    MARGEN_IZQ = 70
-    MARGEN_DER = 40
-    MARGEN_SUP = 290          # espacio para los nombres de los hitos
-    MARGEN_INF = 70
+    MARGEN_IZQ = 100          # escala de altitud y nombre de la salida
+    MARGEN_DER = 45           # nombre de la meta
+    MARGEN_SUP = 60           # escudos de salida y meta
+    MARGEN_INF = 35           # escala de distancia
 
-    SEPARACION_ETIQUETAS = 16  # px mínimos entre dos nombres verticales
+    PASO_ESCALA = 50          # metros entre líneas de la cuadrícula
+    FACTOR_ESCALA = 8         # la altitud máxima ocupa 1/8 del alto (perfil llano)
+    SEPARACION_ETIQUETAS = 14 # px mínimos entre dos nombres verticales
 
     FUENTE = "Arial"
-    COLOR_PERFIL = '#c62828'
-    COLOR_BORDE = '#7f0000'
-    COLOR_SALIDA = '#1565c0'
-    COLOR_META = '#c62828'
-    COLOR_REJILLA = '#e0e0e0'
+    FUENTE_ESTRECHA = "'Arial Narrow', Arial"
+    COLOR_TEXTO = '#555555'
+    COLOR_REJILLA = '#cccccc'
+    COLOR_SALIDA = '#4fb8e0'
+    COLOR_META = '#e53935'
+
+    # Colores según la pendiente del tramo: (pendiente mínima %, línea, relleno)
+    COLORES_PENDIENTE = ((6, '#e53935', '#fad7d4'),
+                         (3, '#f39c12', '#fdebd3'),
+                         (-100, '#7cb342', '#e5f1d8'))
 
     def __init__(self, archivo_xml):
         self.tree = ET.parse(archivo_xml)
         self.root = self.tree.getroot()
         self.ns = {"v": "http://www.uniovi.es"}
-        self.titulo = ""
         self.salida = ""
         self.llegada = ""
         self.longitud = 0.0
@@ -191,11 +198,8 @@ class EtapaAltimetria:
 
     def leer_datos(self):
         """
-        Extrae del XML título, salida, llegada, longitud total y los puntos
+        Extrae del XML salida, llegada, longitud total y los puntos del perfil
         """
-        nombre = self._texto("v:nombre")
-        numero = self._texto("v:numero")
-        self.titulo = "Altimetría - Etapa {}: {}".format(numero, nombre)
         self.salida = self._texto("v:salida")
         self.llegada = self._texto("v:llegada")
         self.longitud = self._numero("v:longitud")
@@ -213,28 +217,25 @@ class EtapaAltimetria:
             # Los puntos con nombre propio se rotulan en el gráfico
             nodo_nombre = hito.find("v:nombre_punto", self.ns)
             if nodo_nombre is not None and not nodo_nombre.text.startswith("Punto anónimo"):
-                # Sin la aclaración entre paréntesis para que el rótulo no sea demasiado largo
-                self.hitos.append((distancia, altitud, nodo_nombre.text.split(" (")[0].strip()))
+                nombre = nodo_nombre.text.strip().split(" (")[0]
+                self.hitos.append((distancia, altitud, nombre))
 
         # Llegada: distancia = longitud total de la etapa
         alt_llegada = self._numero("v:llegada_coord/v:altitud_coord")
         self.puntos.append((self.longitud, alt_llegada))
 
-    def desnivel_positivo(self):
-        """
-        Suma de todas las subidas entre puntos consecutivos (en metros)
-        """
-        return sum(max(0, b[1] - a[1]) for a, b in zip(self.puntos, self.puntos[1:]))
-
     def _escalas(self):
         """
-        Calcula los límites del eje Y (múltiplos de 10 m) y el tamaño útil
+        Calcula la altitud máxima del eje Y (múltiplo de 50 m) y el tamaño útil
         """
         alt_max = max(a for _, a in self.puntos)
-        self.y_max = (int(alt_max // 10) + 1) * 10
-        self.y_min = 0
+        paso = self.PASO_ESCALA
+        self.y_max = max(2 * paso, math.ceil(alt_max * self.FACTOR_ESCALA / paso) * paso)
         self.ancho_util = self.ANCHO - self.MARGEN_IZQ - self.MARGEN_DER
         self.alto_util = self.ALTO - self.MARGEN_SUP - self.MARGEN_INF
+        self.base = self.MARGEN_SUP + self.alto_util
+        self.x_salida = self.MARGEN_IZQ
+        self.x_meta = self.MARGEN_IZQ + self.ancho_util
 
     def _x(self, km):
         """
@@ -246,100 +247,121 @@ class EtapaAltimetria:
         """
         Convierte una altitud (m) en coordenada y del SVG (eje invertido)
         """
-        fraccion = (metros - self.y_min) / (self.y_max - self.y_min)
-        return self.MARGEN_SUP + self.alto_util - fraccion * self.alto_util
+        return self.base - (metros / self.y_max) * self.alto_util
 
-    def _rotular(self, svg, km, metros, texto, color):
+    @staticmethod
+    def _p(*valores):
         """
-        Escribe en vertical el nombre de un punto con una línea discontinua
-        que baja hasta el perfil
+        Da formato "x,y x,y ..." a una lista de coordenadas
         """
-        x = self._x(km)
-        y_perfil = self._y(metros)
-        y_texto = self.MARGEN_SUP - 12
-        svg.addLine(str(x), str(y_texto + 4), str(x), str(y_perfil), color, '1', '4 3')
-        svg.addText("{} / {:g} m".format(texto, metros), str(x + 4), str(y_texto),
-                    self.FUENTE, '11', "text-anchor: start;",
-                    "rotate(-90 {:.2f} {:.2f})".format(x + 4, y_texto))
+        return " ".join("{:.2f},{:.2f}".format(valores[i], valores[i + 1])
+                        for i in range(0, len(valores), 2))
+
+    def _colores_tramo(self, a, b):
+        """
+        Devuelve (color de línea, color de relleno) según la pendiente del tramo
+        """
+        metros = (b[0] - a[0]) * 1000
+        pendiente = 100 * (b[1] - a[1]) / metros if metros > 0 else 0
+        for minimo, linea, relleno in self.COLORES_PENDIENTE:
+            if pendiente >= minimo:
+                return linea, relleno
+
+    def _escudo(self, svg, x, color, letra, cuadros):
+        """
+        Dibuja el escudo de salida (S) o meta (M, con cuadros de meta)
+        centrado en x, encima del gráfico
+        """
+        an, al = 22, 26
+        iz, de, ar = x - an / 2, x + an / 2, self.MARGEN_SUP - al - 8
+        ab = ar + al
+        svg.addPolyline(self._p(iz, ar, de, ar, de, ab - 7, x, ab, iz, ab - 7, iz, ar),
+                        'white', '1.5', color)
+        if cuadros:
+            lado = an / 6
+            for fila in range(2):
+                for col in range(6):
+                    if (fila + col) % 2 == 0:
+                        svg.addRect("{:.2f}".format(iz + col * lado), "{:.2f}".format(ar + fila * lado),
+                                    "{:.2f}".format(lado), "{:.2f}".format(lado), 'white', '0', 'none')
+        svg.addText(letra, "{:.2f}".format(x), "{:.2f}".format(ab - 6), self.FUENTE, '13',
+                    "text-anchor: middle; font-weight: bold; fill: white;")
+
+    def _nombre_extremo(self, svg, x, texto):
+        """
+        Escribe en vertical, de abajo arriba, "LUGAR / altitud" junto a la
+        línea de salida o de meta
+        """
+        svg.addText(texto, "{:.2f}".format(x), "{:.2f}".format(self.base), self.FUENTE_ESTRECHA, '17',
+                    "text-anchor: start; font-weight: bold; fill: #111111;",
+                    "rotate(-90 {:.2f} {:.2f})".format(x, self.base))
 
     def dibujar(self, svg):
         """
-        Dibuja fondo, cuadrícula, perfil relleno, hitos, ejes y textos
+        Dibuja fondo, cuadrícula, perfil coloreado por pendiente, hitos,
+        líneas de salida y meta con sus escudos y escalas
         """
         self._escalas()
-        base = self.MARGEN_SUP + self.alto_util
-        derecha = self.MARGEN_IZQ + self.ancho_util
         f = self.FUENTE
 
         # Fondo
         svg.addRect('0', '0', str(self.ANCHO), str(self.ALTO), 'white', '0', 'white')
 
-        # Título y desnivel positivo
-        svg.addText(self.titulo, str(self.ANCHO / 2), '28', f, '20',
-                    "text-anchor: middle; font-weight: bold;")
-        svg.addText("Desnivel positivo: {:g} m".format(self.desnivel_positivo()),
-                    str(self.ANCHO / 2), '50', f, '14', "text-anchor: middle;")
-
-        # Líneas horizontales de escala (cada 10 m) con su texto
-        for m in range(self.y_min, self.y_max + 1, 10):
+        # Cuadrícula horizontal discontinua cada 50 m con su escala ("50 m")
+        for m in range(0, self.y_max + 1, self.PASO_ESCALA):
             y = self._y(m)
-            svg.addLine(str(self.MARGEN_IZQ), str(y), str(derecha), str(y), self.COLOR_REJILLA, '1')
-            svg.addText(str(m), str(self.MARGEN_IZQ - 8), str(y + 4), f, '12',
-                        "text-anchor: end;")
+            if m > 0:
+                svg.addLine(str(self.x_salida), "{:.2f}".format(y), str(self.x_meta), "{:.2f}".format(y),
+                            self.COLOR_REJILLA, '1', '5 4')
+            svg.addText("{} m".format(m), str(self.x_salida - 12), "{:.2f}".format(y + 4), f, '11',
+                        "text-anchor: end; fill: {};".format(self.COLOR_TEXTO))
 
-        # Escala horizontal (cada km) con su texto
-        for km in range(0, int(math.floor(self.longitud)) + 1):
-            x = self._x(km)
-            svg.addLine(str(x), str(base), str(x), str(base + 6), 'black', '1')
-            svg.addText(str(km), str(x), str(base + 20), f, '12', "text-anchor: middle;")
-        if self.longitud != math.floor(self.longitud):
-            x = self._x(self.longitud)
-            svg.addLine(str(x), str(base), str(x), str(base + 6), 'black', '1')
-            svg.addText("{:g}".format(self.longitud), str(x), str(base + 20), f, '12',
-                        "text-anchor: middle; font-weight: bold;")
+        # Perfil: cada tramo se rellena y se traza con el color de su pendiente
+        for a, b in zip(self.puntos, self.puntos[1:]):
+            linea, relleno = self._colores_tramo(a, b)
+            x1, y1, x2, y2 = self._x(a[0]), self._y(a[1]), self._x(b[0]), self._y(b[1])
+            svg.addPolyline(self._p(x1, self.base, x1, y1, x2, y2, x2, self.base, x1, self.base),
+                            relleno, '0.5', relleno)
+        for a, b in zip(self.puntos, self.puntos[1:]):
+            linea, _ = self._colores_tramo(a, b)
+            svg.addLine("{:.2f}".format(self._x(a[0])), "{:.2f}".format(self._y(a[1])),
+                        "{:.2f}".format(self._x(b[0])), "{:.2f}".format(self._y(b[1])), linea, '2.5')
 
-        # Perfil relleno: polilínea cerrada sobre el eje X (efecto suelo)
-        contorno = [(self._x(0), base)]
-        contorno += [(self._x(d), self._y(a)) for d, a in self.puntos]
-        contorno.append((self._x(self.longitud), base))
-        svg.addPolyline(" ".join("{:.2f},{:.2f}".format(x, y) for x, y in contorno),
-                        self.COLOR_BORDE, '2', self.COLOR_PERFIL)
-
-        # Nombres de los hitos (sin solaparse con la salida ni entre ellos)
-        ultima_x = self._x(0)
+        # Hitos con nombre propio: marca sobre el perfil, línea fina y nombre en vertical
+        ultima_x = self.x_salida
         for km, metros, nombre in self.hitos:
             x = self._x(km)
-            if x - ultima_x >= self.SEPARACION_ETIQUETAS and self._x(self.longitud) - x >= self.SEPARACION_ETIQUETAS:
-                self._rotular(svg, km, metros, nombre, '#555555')
-                svg.addCircle("{:.2f}".format(x), "{:.2f}".format(self._y(metros)), '4',
-                              'white', self.COLOR_BORDE, '2')
-                ultima_x = x
-
-        # Salida (S) y meta (M)
-        alt_salida = self.puntos[0][1]
-        alt_meta = self.puntos[-1][1]
-        self._rotular(svg, 0, alt_salida, "Salida - " + self.salida, self.COLOR_SALIDA)
-        self._rotular(svg, self.longitud, alt_meta, "Meta - " + self.llegada, self.COLOR_META)
-        for km, metros, letra, color in ((0, alt_salida, 'S', self.COLOR_SALIDA),
-                                         (self.longitud, alt_meta, 'M', self.COLOR_META)):
-            x = self._x(km)
+            if x - ultima_x < self.SEPARACION_ETIQUETAS or self.x_meta - x < self.SEPARACION_ETIQUETAS:
+                continue
             y = self._y(metros)
-            svg.addCircle("{:.2f}".format(x), "{:.2f}".format(y), '11', color, 'white', '2')
-            svg.addText(letra, "{:.2f}".format(x), "{:.2f}".format(y + 5), f, '13',
-                        "text-anchor: middle; font-weight: bold; fill: white;")
+            svg.addLine("{:.2f}".format(x), "{:.2f}".format(y - 4), "{:.2f}".format(x), "{:.2f}".format(y - 14),
+                        self.COLOR_TEXTO, '1')
+            svg.addText("{} / {:g} m".format(nombre.upper(), metros), "{:.2f}".format(x + 4),
+                        "{:.2f}".format(y - 18), self.FUENTE_ESTRECHA, '11',
+                        "text-anchor: start; fill: {};".format(self.COLOR_TEXTO),
+                        "rotate(-90 {:.2f} {:.2f})".format(x + 4, y - 18))
+            svg.addCircle("{:.2f}".format(x), "{:.2f}".format(y), '3', 'white', '#7cb342', '1.5')
+            ultima_x = x
 
-        # Ejes
-        svg.addLine(str(self.MARGEN_IZQ), str(self.MARGEN_SUP),
-                    str(self.MARGEN_IZQ), str(base), 'black', '2')
-        svg.addLine(str(self.MARGEN_IZQ), str(base), str(derecha), str(base), 'black', '2')
+        # Eje horizontal
+        svg.addLine(str(self.x_salida), "{:.2f}".format(self.base), str(self.x_meta),
+                    "{:.2f}".format(self.base), self.COLOR_REJILLA, '1')
 
-        # Títulos de los ejes (texto horizontal y texto vertical)
-        svg.addText('Distancia desde la salida (km)',
-                    str(self.MARGEN_IZQ + self.ancho_util / 2), str(self.ALTO - 15),
-                    f, '14', "text-anchor: middle;")
-        svg.addText('Altitud (m)', '22', str(self.MARGEN_SUP + self.alto_util / 2),
-                    f, '14', "text-anchor: middle;",
-                    "rotate(-90 22 {:.2f})".format(self.MARGEN_SUP + self.alto_util / 2))
+        # Líneas verticales de salida y meta, con escudos y nombres
+        for x in (self.x_salida, self.x_meta):
+            svg.addLine(str(x), str(self.MARGEN_SUP - 6), str(x), "{:.2f}".format(self.base), '#111111', '1.5')
+        self._escudo(svg, self.x_salida, self.COLOR_SALIDA, 'S', False)
+        self._escudo(svg, self.x_meta, self.COLOR_META, 'M', True)
+        self._nombre_extremo(svg, self.x_salida - 52,
+                             "{} / {:g} m".format(self.salida.upper(), self.puntos[0][1]))
+        self._nombre_extremo(svg, self.x_meta + 30,
+                             "{} / {:g} m".format(self.llegada.upper(), self.puntos[-1][1]))
+
+        # Escala de distancia: solo salida (0) y meta (longitud, con coma decimal)
+        for x, texto in ((self.x_salida, '0'),
+                         (self.x_meta, "{:g}".format(self.longitud).replace('.', ','))):
+            svg.addText(texto, str(x), "{:.2f}".format(self.base + 18), f, '11',
+                        "text-anchor: middle; fill: {};".format(self.COLOR_TEXTO))
 
     @staticmethod
     def ejecutar(archivo_entrada="etapaEsquema.xml", archivo_salida="altimetria.svg"):
