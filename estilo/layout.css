@@ -9,45 +9,56 @@
 /*  Grupo de laboratorio: L4             */
 /* ***************************************/
 
-/*Especifidad 012*/
-main section.detalle {
+/*
+    Datos personales de ciclista.html (Flexbox):
+    es la única sección del proyecto que contiene un <picture>
+*/
+
+/*Especificidad: 003*/
+main section:has(picture) {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-around;
     align-items: center;
 }
 
-/*Especifidad 012*/
-main section.detalle h3{
+/*Especificidad: 004*/
+main section:has(picture) > h3{
     flex-basis: 100%;
     order: 1;
 }
 
-/*Especifidad: 011*/
-main section.detalle picture{
-    order:2;
+/*Especificidad: 004*/
+main section:has(picture) > picture{
+    order: 2;
 }
 
-/*Especifidad: 013*/
-main section.detalle ul{
-    order:3; 
+/*Especificidad: 004*/
+main section:has(picture) > ul{
+    order: 3;
     list-style: none;
     padding: 0;
 }
 
-/*Especifidad 012*/
-main section.multimedia{
+/*
+    Multimedia de ciclista.html (Flexbox en columna):
+    la única sección estática que contiene vídeo y un párrafo
+*/
+
+/*Especificidad: 004*/
+main section:has(video):has(p){
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
 
 /*
-    Alineación de corredores de equipo.html: cuadrícula de 4 columnas.
-    Solo esta sección usa cuadrícula; el resto de secciones se muestran en bloque.
-    Especifidad: 012
+    Alineación de corredores de equipo.html (Grid de 4 columnas):
+    la única sección cuyos artículos contienen una imagen
 */
-main section.alineacion{
+
+/*Especificidad: 004*/
+main section:has(article img){
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     justify-items: center;
@@ -55,19 +66,28 @@ main section.alineacion{
     gap: 1em;
 }
 
+/*Especificidad: 005*/
+main section:has(article img) > h3{
+    grid-column: 1 / -1;
+    justify-self: start; /* Obliga al título a irse a la izquierda */
+    width: 100%;         /* Asegura que tome todo el espacio */
+}
+
 /*
     Ningún contenido del main puede ser más ancho que la pantalla
     (vídeo y audio de ciclista.html, formulario de juegos.html, selector de archivo de etapa.html)
-    Especifidad: 002
 */
+
+/*Especificidad: 002, 002, 002, 002, 002*/
 main img, main video, main audio, main input, main textarea{
     max-width: 100%;
 }
 
 /*
     El vídeo y las imágenes mantienen su proporción al estrecharse
-    Especifidad: 002
 */
+
+/*Especificidad: 002, 002*/
 main img, main video{
     height: auto;
 }
@@ -75,17 +95,19 @@ main img, main video{
 /*
     Por defecto un fieldset no se estrecha por debajo de su contenido:
     se le permite para que el formulario de juegos.html quepa en móviles
-    Especifidad: 002
 */
+
+/*Especificidad: 002*/
 main fieldset{
     min-width: 0;
 }
 
 /*
-    Galería multimedia de la etapa (etapa.js): fotografías, vídeo y audio
-    repartidos en filas con separación entre ellos
-    Especifidad: 012
+    Galería multimedia de la etapa (generada por etapa.js con la clase galeria):
+    fotografías, vídeo y audio repartidos en filas con separación entre ellos
 */
+
+/*Especificidad: 012*/
 main section.galeria{
     display: flex;
     flex-wrap: wrap;
@@ -93,27 +115,17 @@ main section.galeria{
     gap: 1em;
 }
 
-/*
-    El título de la galería ocupa toda la fila
-    Especifidad: 013
-*/
+/*Especificidad: 013*/
 main section.galeria > h3{
     flex-basis: 100%;
 }
 
-/*
-    Vídeo de la etapa: como mucho 640 px de ancho, igual que las fotografías
-    Especifidad: 013
-*/
+/*Especificidad: 013*/
 main section.galeria > video{
-    width: 640px;
+    width: 640px; /* como mucho 640 px de ancho, igual que las fotografías */
 }
 
-/*
-    Fotografías de la etapa: varias por fila en pantallas anchas
-    y una sola, a todo el ancho, en móviles
-    Especifidad: 013
-*/
+/*Especificidad: 013*/
 main section.galeria > img{
     flex: 1 1 20em;
     min-width: 0; /* permite que la foto sea más estrecha que su tamaño real (640 px) */
@@ -122,8 +134,9 @@ main section.galeria > img{
 
 /*
     Mapa dinámico de Leaflet (etapa.js): el div necesita una altura explícita
-    Especifidad: 003
 */
+
+/*Especificidad: 003*/
 main > section > div{
     width: 100%;
     max-width: 800px;
@@ -131,16 +144,10 @@ main > section > div{
 }
 
 /*
-    Título de la alineación: ocupa toda la fila de la cuadrícula
-    Especifidad: 013
+    Posicionamiento general del proyecto (Grid con áreas)
 */
-main section.alineacion h3{
-    grid-column: 1 / -1;
-    justify-self: start; /* Obliga al título a irse a la izquierda */
-    width: 100%;         /* Asegura que tome todo el espacio */
-}
 
-/*Especifidad: 001*/
+/*Especificidad: 001*/
 body{
     margin: 0;
     min-height: 100vh;
@@ -154,7 +161,7 @@ body{
     "pie";
 }
 
-/*Especifidad: 001*/
+/*Especificidad: 001*/
 header{
     grid-area: cabecera;
     display: flex;
@@ -165,16 +172,19 @@ header{
 
 /*
     Botón del menú para móviles: oculto en escritorio
-    Especifidad: 002
 */
+
+/*Especificidad: 002*/
 header > button{
     display: none;
 }
 
 /*
     Herramientas (buscador + enlace Admin): a la derecha, entre la cabecera y las migas
-    Especifidad: 002 (div + search; :has() cuenta como su argumento)
+    (:has() cuenta con la especificidad de su argumento)
 */
+
+/*Especificidad: 002*/
 div:has(search){
     grid-area: herramientas;
     display: flex;
@@ -186,16 +196,18 @@ div:has(search){
 
 /*
     Buscador: solo el borde, la posición la da el área herramientas
-    Especifidad: 001
 */
+
+/*Especificidad: 001*/
 search{
     border: 2px solid var(--color-secundario); /*ADVERTENCIA: el validador no comprueba las variables CSS; --color-secundario es #0b2545 */
 }
 
 /*
     Migas de pan: el único nav hijo directo de body
-    Especifidad: 002
 */
+
+/*Especificidad: 002*/
 body > nav{
     grid-area: migas;
 }
@@ -203,15 +215,16 @@ body > nav{
 /*
     Contenido principal con margen interior a los lados,
     alineado con el padding de la cabecera (2em)
-    Especifidad: 001
 */
+
+/*Especificidad: 001*/
 main{
     grid-area: contenido;
     padding: 0 2em 1em;
     min-width: 0; /* sin esto, las imágenes y el vídeo de 640 px ensanchan la página en móviles */
 }
 
-/*Especifidad: 001*/
+/*Especificidad: 001*/
 footer{
     grid-area: pie;
     display: flex;
@@ -227,57 +240,51 @@ footer{
 /* ================================================== */
 @media (max-width: 1024px) {
 
-    /* 
-       1. Ocultar las migas de pan
-       Especificidad: 002 (2 elementos: body y nav)
-    */
+    /* 1. Ocultar las migas de pan */
+
+    /*Especificidad: 002*/
     body > nav {
         display: none;
     }
 
-    /*
-       2. Cabecera y herramientas en columna (título arriba, menú abajo)
-       Especificidad: 001 (header) y 002 (div:has(search))
-    */
+    /* 2. Cabecera y herramientas en columna (título arriba, menú abajo) */
+
+    /*Especificidad: 001, 002*/
     header, div:has(search) {
         flex-direction: column;
         gap: 1em; /* Añade separación entre el título y el menú */
     }
 
-    /* 
-       Distribución flexible e homogénea del menú de navegación
-       Especificidad: 002 (2 elementos: header y nav)
-    */
+    /* Menú de navegación cerrado hasta que se pulsa el botón */
+
+    /*Especificidad: 002*/
     header nav {
-        display: none; /* Menú cerrado hasta que se pulsa el botón */
+        display: none;
         width: 100%;
         align-items: center;
     }
 
-    /*
-       Menú abierto (clase añadida por menu.js)
-       Especificidad: 012 (1 clase, 2 elementos: header y nav)
-    */
+    /* Menú abierto (clase añadida por menu.js) */
+
+    /*Especificidad: 012*/
     header nav.abierto {
         display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
         flex-direction: column;
         gap: 0.75em;
     }
 
-    /*
-       Botón del menú visible en tabletas
-       Especificidad: 002 (2 elementos: header y button)
-    */
+    /* Botón del menú visible en tabletas */
+
+    /*Especificidad: 002*/
     header > button {
         display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original none (escritorio) */
         margin-bottom: 0.5em;
     }
 
-    /* 
-       3. Cuadrícula de corredores en 2 columnas x 4 filas (equipo.html)
-       Especificidad: 012 (1 clase, 2 elementos: main y section)
-    */
-    main section.alineacion {
+    /* 3. Cuadrícula de corredores en 2 columnas x 4 filas (equipo.html) */
+
+    /*Especificidad: 004*/
+    main section:has(article img) {
         grid-template-columns: repeat(2, 1fr); /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
     }
 }
@@ -287,76 +294,65 @@ footer{
 /* ================================================== */
 @media (max-width: 768px) {
 
-    /* 
-       1. Asegurar que las migas de pan permanezcan ocultas
-       Especificidad: 002 (2 elementos: body y nav)
-    */
+    /* 1. Asegurar que las migas de pan permanezcan ocultas */
+
+    /*Especificidad: 002*/
     body > nav {
         display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original none (tabletas) */
     }
 
-    /*
-       2. Menú de navegación oculto hasta que se pulsa el botón
-       Especificidad: 002 (2 elementos: header y nav)
-    */
+    /* 2. Menú de navegación oculto hasta que se pulsa el botón */
+
+    /*Especificidad: 002*/
     header nav {
         display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original none (tabletas) */
     }
 
-    /*
-       Menú abierto: opciones en columna con espacio para pulsarlas
-       Especificidad: 012 (1 clase, 2 elementos: header y nav)
-    */
+    /* Menú abierto: opciones en columna con espacio para pulsarlas */
+
+    /*Especificidad: 012*/
     header nav.abierto {
         display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original flex (tabletas) */
         flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original column (tabletas) */
         gap: 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0.75em (tabletas); el validador también avisa en la línea 0 por row-gap y column-gap, que son las propiedades que forman gap */
     }
 
-    /*
-       Botón del menú visible en móviles
-       Especificidad: 002 (2 elementos: header y button)
-    */
+    /* Botón del menú visible en móviles */
+
+    /*Especificidad: 002*/
     header > button {
         display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original block (tabletas) */
         margin-bottom: 0.75em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0.5em (tabletas) */
     }
 
-    /* 
-       3. Cuadrícula de corredores en 1 columna x 8 filas (equipo.html)
-       Especificidad: 012 (1 clase, 2 elementos: main y section)
-    */
-    main section.alineacion {
+    /* 3. Cuadrícula de corredores en 1 columna x 8 filas (equipo.html) */
+
+    /*Especificidad: 004*/
+    main section:has(article img) {
         grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) (tabletas) */
     }
 
-    /*
-       Menos margen lateral en pantallas estrechas
-       Especificidad: 001 (1 elemento: main)
-    */
+    /* Menos margen lateral en pantallas estrechas */
+
+    /*Especificidad: 001*/
     main {
         padding: 0 1em 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0 2em 1em */
     }
 
-    /*
-       4. Carrusel de fotografías de Flickr (index.html) a todo el ancho
-       Especificidad: 003 (3 elementos: article, h2 e img)
-    */
+    /* 4. Carrusel de fotografías de Flickr (index.html) a todo el ancho */
+
+    /*Especificidad: 003*/
     article h2 + img {
         width: 100%;
         height: auto;
     }
 
-    /*
-       5. Mapa dinámico (etapa.html) a todo el ancho y algo más bajo
-       Especificidad: 003 (3 elementos: main, section y div)
-    */
+    /* 5. Mapa dinámico (etapa.html) a todo el ancho y algo más bajo */
+
+    /*Especificidad: 003*/
     main > section > div {
         max-width: none; /*ADVERTENCIA: redefinición de la propiedad con valor original 800px */
         height: 350px; /*ADVERTENCIA: redefinición de la propiedad con valor original 450px */
     }
 
 }
-
-
-

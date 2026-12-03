@@ -41,6 +41,11 @@ class Formulario {
             this.puntuacion++;
         }
 
+        const llegada = form.querySelector('select[name="ciudad-llegada"]').value;
+        if (llegada === "Monaco") {
+            this.puntuacion++;
+        }
+
         const tipo = form.querySelector('input[name="tipo-etapa"]:checked');
         if (tipo && tipo.value === "contrarreloj individual") {
             this.puntuacion++;

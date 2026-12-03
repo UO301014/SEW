@@ -105,7 +105,9 @@ class Equipo {
 
     // Añade la alineación, ordenada por dorsal, a la sección de corredores
     mostrarAlineacion() {
-        const seccionAlineacion = document.querySelector("main section.alineacion");
+        // Sección cuyo encabezado es "Alineación de corredores"
+        const seccionAlineacion = [...document.querySelectorAll("main section")]
+            .find(seccion => seccion.querySelector("h3")?.textContent.includes("Alineación"));
         if (!seccionAlineacion) {
             return;
         }

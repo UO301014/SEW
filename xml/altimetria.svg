@@ -1,46 +1,73 @@
 <?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" version="2.0" viewBox="0 0 1000 450" width="640" height="288">
-  <rect x="0" y="0" width="1000" height="450" fill="white" stroke="white" stroke-width="0" />
-  <text x="500.0" y="30" style="text-anchor: middle; font-weight: bold;" font-family="Arial" font-size="20">Altimetría - Etapa 1: Mónaco a Mónaco</text>
-  <line x1="70" y1="380.0" x2="970" y2="380.0" stroke="#dddddd" stroke-width="1" />
-  <text x="62" y="384.0" style="text-anchor: end;" font-family="Arial" font-size="12">0</text>
-  <line x1="70" y1="326.6666666666667" x2="970" y2="326.6666666666667" stroke="#dddddd" stroke-width="1" />
-  <text x="62" y="330.6666666666667" style="text-anchor: end;" font-family="Arial" font-size="12">10</text>
-  <line x1="70" y1="273.33333333333337" x2="970" y2="273.33333333333337" stroke="#dddddd" stroke-width="1" />
-  <text x="62" y="277.33333333333337" style="text-anchor: end;" font-family="Arial" font-size="12">20</text>
-  <line x1="70" y1="220.0" x2="970" y2="220.0" stroke="#dddddd" stroke-width="1" />
-  <text x="62" y="224.0" style="text-anchor: end;" font-family="Arial" font-size="12">30</text>
-  <line x1="70" y1="166.66666666666669" x2="970" y2="166.66666666666669" stroke="#dddddd" stroke-width="1" />
-  <text x="62" y="170.66666666666669" style="text-anchor: end;" font-family="Arial" font-size="12">40</text>
-  <line x1="70" y1="113.33333333333331" x2="970" y2="113.33333333333331" stroke="#dddddd" stroke-width="1" />
-  <text x="62" y="117.33333333333331" style="text-anchor: end;" font-family="Arial" font-size="12">50</text>
-  <line x1="70" y1="60.0" x2="970" y2="60.0" stroke="#dddddd" stroke-width="1" />
-  <text x="62" y="64.0" style="text-anchor: end;" font-family="Arial" font-size="12">60</text>
-  <line x1="70.0" y1="60" x2="70.0" y2="380" stroke="#dddddd" stroke-width="1" />
-  <text x="70.0" y="398" style="text-anchor: middle;" font-family="Arial" font-size="12">0</text>
-  <line x1="165.74468085106383" y1="60" x2="165.74468085106383" y2="380" stroke="#dddddd" stroke-width="1" />
-  <text x="165.74468085106383" y="398" style="text-anchor: middle;" font-family="Arial" font-size="12">1</text>
-  <line x1="261.48936170212767" y1="60" x2="261.48936170212767" y2="380" stroke="#dddddd" stroke-width="1" />
-  <text x="261.48936170212767" y="398" style="text-anchor: middle;" font-family="Arial" font-size="12">2</text>
-  <line x1="357.23404255319144" y1="60" x2="357.23404255319144" y2="380" stroke="#dddddd" stroke-width="1" />
-  <text x="357.23404255319144" y="398" style="text-anchor: middle;" font-family="Arial" font-size="12">3</text>
-  <line x1="452.97872340425533" y1="60" x2="452.97872340425533" y2="380" stroke="#dddddd" stroke-width="1" />
-  <text x="452.97872340425533" y="398" style="text-anchor: middle;" font-family="Arial" font-size="12">4</text>
-  <line x1="548.7234042553191" y1="60" x2="548.7234042553191" y2="380" stroke="#dddddd" stroke-width="1" />
-  <text x="548.7234042553191" y="398" style="text-anchor: middle;" font-family="Arial" font-size="12">5</text>
-  <line x1="644.4680851063829" y1="60" x2="644.4680851063829" y2="380" stroke="#dddddd" stroke-width="1" />
-  <text x="644.4680851063829" y="398" style="text-anchor: middle;" font-family="Arial" font-size="12">6</text>
-  <line x1="740.2127659574468" y1="60" x2="740.2127659574468" y2="380" stroke="#dddddd" stroke-width="1" />
-  <text x="740.2127659574468" y="398" style="text-anchor: middle;" font-family="Arial" font-size="12">7</text>
-  <line x1="835.9574468085107" y1="60" x2="835.9574468085107" y2="380" stroke="#dddddd" stroke-width="1" />
-  <text x="835.9574468085107" y="398" style="text-anchor: middle;" font-family="Arial" font-size="12">8</text>
-  <line x1="931.7021276595744" y1="60" x2="931.7021276595744" y2="380" stroke="#dddddd" stroke-width="1" />
-  <text x="931.7021276595744" y="398" style="text-anchor: middle;" font-family="Arial" font-size="12">9</text>
-  <line x1="970.0" y1="60" x2="970.0" y2="380" stroke="#dddddd" stroke-width="1" />
-  <text x="970.0" y="398" style="text-anchor: middle;" font-family="Arial" font-size="12">9.4</text>
-  <line x1="70" y1="60" x2="70" y2="380" stroke="black" stroke-width="2" />
-  <line x1="70" y1="380" x2="970" y2="380" stroke="black" stroke-width="2" />
-  <polyline points="70.00,124.00 79.57,124.00 89.15,118.67 117.87,113.33 175.32,97.33 213.62,86.67 251.91,108.00 309.36,161.33 328.51,177.33 347.66,193.33 366.81,225.33 385.96,268.00 414.68,300.00 443.40,310.67 452.98,310.67 462.55,316.00 510.43,332.00 567.87,305.33 625.32,337.33 634.89,337.33 673.19,342.67 711.49,348.00 778.51,348.00 816.81,342.67 835.96,342.67 864.68,342.67 931.70,332.00 970.00,326.67" stroke="#d32f2f" fill="none" stroke-width="3" />
-  <text x="520.0" y="430" style="text-anchor: middle;" font-family="Arial" font-size="14">Distancia desde la salida (km)</text>
-  <text x="25" y="140.0" style="writing-mode: tb; glyph-orientation-vertical: 0;" font-family="Arial" font-size="14">Altitud (m)</text>
+<svg xmlns="http://www.w3.org/2000/svg" version="2.0" viewBox="0 0 1000 560" width="640" height="358">
+  <rect x="0" y="0" width="1000" height="560" fill="white" stroke="white" stroke-width="0" />
+  <text x="500.0" y="28" style="text-anchor: middle; font-weight: bold;" font-family="Arial" font-size="20">Altimetría - Etapa 1: Mónaco a Mónaco</text>
+  <text x="500.0" y="50" style="text-anchor: middle;" font-family="Arial" font-size="14">Desnivel positivo: 16 m</text>
+  <line x1="70" y1="490.0" x2="960" y2="490.0" stroke="#e0e0e0" stroke-width="1" />
+  <text x="62" y="494.0" style="text-anchor: end;" font-family="Arial" font-size="12">0</text>
+  <line x1="70" y1="456.6666666666667" x2="960" y2="456.6666666666667" stroke="#e0e0e0" stroke-width="1" />
+  <text x="62" y="460.6666666666667" style="text-anchor: end;" font-family="Arial" font-size="12">10</text>
+  <line x1="70" y1="423.33333333333337" x2="960" y2="423.33333333333337" stroke="#e0e0e0" stroke-width="1" />
+  <text x="62" y="427.33333333333337" style="text-anchor: end;" font-family="Arial" font-size="12">20</text>
+  <line x1="70" y1="390.0" x2="960" y2="390.0" stroke="#e0e0e0" stroke-width="1" />
+  <text x="62" y="394.0" style="text-anchor: end;" font-family="Arial" font-size="12">30</text>
+  <line x1="70" y1="356.6666666666667" x2="960" y2="356.6666666666667" stroke="#e0e0e0" stroke-width="1" />
+  <text x="62" y="360.6666666666667" style="text-anchor: end;" font-family="Arial" font-size="12">40</text>
+  <line x1="70" y1="323.3333333333333" x2="960" y2="323.3333333333333" stroke="#e0e0e0" stroke-width="1" />
+  <text x="62" y="327.3333333333333" style="text-anchor: end;" font-family="Arial" font-size="12">50</text>
+  <line x1="70" y1="290.0" x2="960" y2="290.0" stroke="#e0e0e0" stroke-width="1" />
+  <text x="62" y="294.0" style="text-anchor: end;" font-family="Arial" font-size="12">60</text>
+  <line x1="70.0" y1="490" x2="70.0" y2="496" stroke="black" stroke-width="1" />
+  <text x="70.0" y="510" style="text-anchor: middle;" font-family="Arial" font-size="12">0</text>
+  <line x1="164.68085106382978" y1="490" x2="164.68085106382978" y2="496" stroke="black" stroke-width="1" />
+  <text x="164.68085106382978" y="510" style="text-anchor: middle;" font-family="Arial" font-size="12">1</text>
+  <line x1="259.36170212765956" y1="490" x2="259.36170212765956" y2="496" stroke="black" stroke-width="1" />
+  <text x="259.36170212765956" y="510" style="text-anchor: middle;" font-family="Arial" font-size="12">2</text>
+  <line x1="354.04255319148933" y1="490" x2="354.04255319148933" y2="496" stroke="black" stroke-width="1" />
+  <text x="354.04255319148933" y="510" style="text-anchor: middle;" font-family="Arial" font-size="12">3</text>
+  <line x1="448.72340425531917" y1="490" x2="448.72340425531917" y2="496" stroke="black" stroke-width="1" />
+  <text x="448.72340425531917" y="510" style="text-anchor: middle;" font-family="Arial" font-size="12">4</text>
+  <line x1="543.4042553191489" y1="490" x2="543.4042553191489" y2="496" stroke="black" stroke-width="1" />
+  <text x="543.4042553191489" y="510" style="text-anchor: middle;" font-family="Arial" font-size="12">5</text>
+  <line x1="638.0851063829787" y1="490" x2="638.0851063829787" y2="496" stroke="black" stroke-width="1" />
+  <text x="638.0851063829787" y="510" style="text-anchor: middle;" font-family="Arial" font-size="12">6</text>
+  <line x1="732.7659574468084" y1="490" x2="732.7659574468084" y2="496" stroke="black" stroke-width="1" />
+  <text x="732.7659574468084" y="510" style="text-anchor: middle;" font-family="Arial" font-size="12">7</text>
+  <line x1="827.4468085106383" y1="490" x2="827.4468085106383" y2="496" stroke="black" stroke-width="1" />
+  <text x="827.4468085106383" y="510" style="text-anchor: middle;" font-family="Arial" font-size="12">8</text>
+  <line x1="922.127659574468" y1="490" x2="922.127659574468" y2="496" stroke="black" stroke-width="1" />
+  <text x="922.127659574468" y="510" style="text-anchor: middle;" font-family="Arial" font-size="12">9</text>
+  <line x1="960.0" y1="490" x2="960.0" y2="496" stroke="black" stroke-width="1" />
+  <text x="960.0" y="510" style="text-anchor: middle; font-weight: bold;" font-family="Arial" font-size="12">9.4</text>
+  <polyline points="70.00,490.00 70.00,330.00 79.47,330.00 88.94,326.67 117.34,323.33 174.15,313.33 212.02,306.67 249.89,320.00 306.70,353.33 325.64,363.33 344.57,373.33 363.51,393.33 382.45,420.00 410.85,440.00 439.26,446.67 448.72,446.67 458.19,450.00 505.53,460.00 562.34,443.33 619.15,463.33 628.62,463.33 666.49,466.67 704.36,470.00 770.64,470.00 808.51,466.67 827.45,466.67 855.85,466.67 922.13,460.00 960.00,456.67 960.00,490.00" stroke="#7f0000" fill="#c62828" stroke-width="2" />
+  <line x1="88.93617021276596" y1="282" x2="88.93617021276596" y2="326.66666666666663" stroke="#555555" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="92.93617021276596" y="278" style="text-anchor: start;" font-family="Arial" font-size="11" transform="rotate(-90 92.94 278.00)">Curva despues del parque / 49 m</text>
+  <circle cx="88.94" cy="326.67" r="4" fill="white" stroke="#7f0000" stroke-width="2" />
+  <line x1="363.51063829787233" y1="282" x2="363.51063829787233" y2="393.3333333333333" stroke="#555555" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="367.51063829787233" y="278" style="text-anchor: start;" font-family="Arial" font-size="11" transform="rotate(-90 367.51 278.00)">Curva famosa de Monaco / 29 m</text>
+  <circle cx="363.51" cy="393.33" r="4" fill="white" stroke="#7f0000" stroke-width="2" />
+  <line x1="382.4468085106383" y1="282" x2="382.4468085106383" y2="420.0" stroke="#555555" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="386.4468085106383" y="278" style="text-anchor: start;" font-family="Arial" font-size="11" transform="rotate(-90 386.45 278.00)">Entrada Av. Princesse Grace / 21 m</text>
+  <circle cx="382.45" cy="420.00" r="4" fill="white" stroke="#7f0000" stroke-width="2" />
+  <line x1="410.8510638297872" y1="282" x2="410.8510638297872" y2="440.0" stroke="#555555" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="414.8510638297872" y="278" style="text-anchor: start;" font-family="Arial" font-size="11" transform="rotate(-90 414.85 278.00)">Grimaldi Forum / 15 m</text>
+  <circle cx="410.85" cy="440.00" r="4" fill="white" stroke="#7f0000" stroke-width="2" />
+  <line x1="439.25531914893617" y1="282" x2="439.25531914893617" y2="446.6666666666667" stroke="#555555" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="443.25531914893617" y="278" style="text-anchor: start;" font-family="Arial" font-size="11" transform="rotate(-90 443.26 278.00)">Vuelta Av. Princesse Grace / 13 m</text>
+  <circle cx="439.26" cy="446.67" r="4" fill="white" stroke="#7f0000" stroke-width="2" />
+  <line x1="458.1914893617021" y1="282" x2="458.1914893617021" y2="450.0" stroke="#555555" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="462.1914893617021" y="278" style="text-anchor: start;" font-family="Arial" font-size="11" transform="rotate(-90 462.19 278.00)">Entrada al tunel / 12 m</text>
+  <circle cx="458.19" cy="450.00" r="4" fill="white" stroke="#7f0000" stroke-width="2" />
+  <line x1="70.0" y1="282" x2="70.0" y2="330.0" stroke="#1565c0" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="74.0" y="278" style="text-anchor: start;" font-family="Arial" font-size="11" transform="rotate(-90 74.00 278.00)">Salida - Mónaco / 48 m</text>
+  <line x1="960.0" y1="282" x2="960.0" y2="456.6666666666667" stroke="#c62828" stroke-width="1" stroke-dasharray="4 3" />
+  <text x="964.0" y="278" style="text-anchor: start;" font-family="Arial" font-size="11" transform="rotate(-90 964.00 278.00)">Meta - Mónaco / 10 m</text>
+  <circle cx="70.00" cy="330.00" r="11" fill="#1565c0" stroke="white" stroke-width="2" />
+  <text x="70.00" y="335.00" style="text-anchor: middle; font-weight: bold; fill: white;" font-family="Arial" font-size="13">S</text>
+  <circle cx="960.00" cy="456.67" r="11" fill="#c62828" stroke="white" stroke-width="2" />
+  <text x="960.00" y="461.67" style="text-anchor: middle; font-weight: bold; fill: white;" font-family="Arial" font-size="13">M</text>
+  <line x1="70" y1="290" x2="70" y2="490" stroke="black" stroke-width="2" />
+  <line x1="70" y1="490" x2="960" y2="490" stroke="black" stroke-width="2" />
+  <text x="515.0" y="545" style="text-anchor: middle;" font-family="Arial" font-size="14">Distancia desde la salida (km)</text>
+  <text x="22" y="390.0" style="text-anchor: middle;" font-family="Arial" font-size="14" transform="rotate(-90 22 390.00)">Altitud (m)</text>
 </svg>
