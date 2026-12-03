@@ -30,16 +30,20 @@
             <a title="Equipo" href="equipo.html">Equipo</a>
             <a title="Etapa" href="etapa.html">Etapa</a>
             <a title="Meteorologia" href="meteorologia.html">Meteorologia</a>
-            <a title="Clasificaciones" href="clasificaciones.html">Clasificaciones</a>
+            <a title="Clasificaciones" href="clasificaciones.php">Clasificaciones</a>
             <a title="Juegos" href="juegos.html">Juegos</a>
             <a title="Ayuda al usuario" href="ayuda.html">Ayuda</a>
         </nav>
     </header>
 
-    <search aria-label="Buscador">
-        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="32" height="32" /></label>
-        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
-    </search>
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" /></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+        </search>
+        <a href="php/admin.php" title="Zona de administración"><img src="multimedia/admin.png" alt="icono admin" width="16" height="16" /> Admin</a>
+    </div>
 
     <nav aria-label="migas">
         <ol>
@@ -119,7 +123,7 @@
             </table>
         </section>
 
-        <section>
+        <section class="multimedia">
             <h3>Multimedia</h3>
             <p>
                 Equipo 

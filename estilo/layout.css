@@ -36,19 +36,18 @@ main section.detalle ul{
 }
 
 /*Especifidad 012*/
-main section:nth-of-type(4){
+main section.multimedia{
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
 
-/*Especifidad: 013*/
-main.ayuda section p{
-    width: 100%;
-}
-
-/*Especifidad: 002*/
-main section{
+/*
+    Alineación de corredores de equipo.html: cuadrícula de 4 columnas.
+    Solo esta sección usa cuadrícula; el resto de secciones se muestran en bloque.
+    Especifidad: 012
+*/
+main section.alineacion{
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     justify-items: center;
@@ -57,17 +56,85 @@ main section{
 }
 
 /*
-    Secciones generadas con JS (ciudad.js y equipo.js):
-    se muestran en bloque en lugar de en la cuadrícula de 4 columnas
-    Especifidad: 012
+    Ningún contenido del main puede ser más ancho que la pantalla
+    (vídeo y audio de ciclista.html, formulario de juegos.html, selector de archivo de etapa.html)
+    Especifidad: 002
 */
-main section.informacion{
-    display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original grid (main section)*/
-    justify-items: start; /*ADVERTENCIA: redefinición de la propiedad con valor original center (main section)*/
+main img, main video, main audio, main input, main textarea{
+    max-width: 100%;
 }
 
-/*Especifidad: 003*/
-main section h3{
+/*
+    El vídeo y las imágenes mantienen su proporción al estrecharse
+    Especifidad: 002
+*/
+main img, main video{
+    height: auto;
+}
+
+/*
+    Por defecto un fieldset no se estrecha por debajo de su contenido:
+    se le permite para que el formulario de juegos.html quepa en móviles
+    Especifidad: 002
+*/
+main fieldset{
+    min-width: 0;
+}
+
+/*
+    Galería multimedia de la etapa (etapa.js): fotografías, vídeo y audio
+    repartidos en filas con separación entre ellos
+    Especifidad: 012
+*/
+main section.galeria{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1em;
+}
+
+/*
+    El título de la galería ocupa toda la fila
+    Especifidad: 013
+*/
+main section.galeria > h3{
+    flex-basis: 100%;
+}
+
+/*
+    Vídeo de la etapa: como mucho 640 px de ancho, igual que las fotografías
+    Especifidad: 013
+*/
+main section.galeria > video{
+    width: 640px;
+}
+
+/*
+    Fotografías de la etapa: varias por fila en pantallas anchas
+    y una sola, a todo el ancho, en móviles
+    Especifidad: 013
+*/
+main section.galeria > img{
+    flex: 1 1 20em;
+    min-width: 0; /* permite que la foto sea más estrecha que su tamaño real (640 px) */
+    max-width: 640px;
+}
+
+/*
+    Mapa dinámico de Leaflet (etapa.js): el div necesita una altura explícita
+    Especifidad: 003
+*/
+main > section > div{
+    width: 100%;
+    max-width: 800px;
+    height: 450px;
+}
+
+/*
+    Título de la alineación: ocupa toda la fila de la cuadrícula
+    Especifidad: 013
+*/
+main section.alineacion h3{
     grid-column: 1 / -1;
     justify-self: start; /* Obliga al título a irse a la izquierda */
     width: 100%;         /* Asegura que tome todo el espacio */
@@ -81,7 +148,7 @@ body{
     grid-template-rows: auto auto auto 1fr auto;
     grid-template-areas:
     "cabecera"
-    "buscador"
+    "herramientas"
     "migas"
     "contenido"
     "pie";
@@ -105,25 +172,43 @@ header > button{
 }
 
 /*
-    Buscador situado a la derecha, entre la cabecera y las migas
+    Herramientas (buscador + enlace Admin): a la derecha, entre la cabecera y las migas
+    Especifidad: 002 (div + search; :has() cuenta como su argumento)
+*/
+div:has(search){
+    grid-area: herramientas;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    justify-self: end;
+    margin: 1em 2em 0 0;
+}
+
+/*
+    Buscador: solo el borde, la posición la da el área herramientas
     Especifidad: 001
 */
 search{
-    grid-area: buscador;
-    justify-self: end;
-    padding: 0.25em 0.5em;
-    margin: 1em 2em 0 0;
     border: 2px solid var(--color-secundario); /*ADVERTENCIA: el validador no comprueba las variables CSS; --color-secundario es #0b2545 */
 }
 
-/*Especifidad: 002*/
-search + nav{
+/*
+    Migas de pan: el único nav hijo directo de body
+    Especifidad: 002
+*/
+body > nav{
     grid-area: migas;
 }
 
-/*Especifidad: 001*/
+/*
+    Contenido principal con margen interior a los lados,
+    alineado con el padding de la cabecera (2em)
+    Especifidad: 001
+*/
 main{
     grid-area: contenido;
+    padding: 0 2em 1em;
+    min-width: 0; /* sin esto, las imágenes y el vídeo de 640 px ensanchan la página en móviles */
 }
 
 /*Especifidad: 001*/
@@ -144,17 +229,17 @@ footer{
 
     /* 
        1. Ocultar las migas de pan
-       Especificidad: 002 (2 elementos: search y nav)
+       Especificidad: 002 (2 elementos: body y nav)
     */
-    search + nav {
+    body > nav {
         display: none;
     }
 
-    /* 
-       2. Cabecera en columna (título arriba, menú abajo)
-       Especificidad: 001 (1 elemento: header)
+    /*
+       2. Cabecera y herramientas en columna (título arriba, menú abajo)
+       Especificidad: 001 (header) y 002 (div:has(search))
     */
-    header {
+    header, div:has(search) {
         flex-direction: column;
         gap: 1em; /* Añade separación entre el título y el menú */
     }
@@ -190,9 +275,9 @@ footer{
 
     /* 
        3. Cuadrícula de corredores en 2 columnas x 4 filas (equipo.html)
-       Especificidad: 002 (2 elementos: main y section)
+       Especificidad: 012 (1 clase, 2 elementos: main y section)
     */
-    main section {
+    main section.alineacion {
         grid-template-columns: repeat(2, 1fr); /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(4, 1fr) */
     }
 }
@@ -204,9 +289,9 @@ footer{
 
     /* 
        1. Asegurar que las migas de pan permanezcan ocultas
-       Especificidad: 002 (2 elementos: search y nav)
+       Especificidad: 002 (2 elementos: body y nav)
     */
-    search + nav {
+    body > nav {
         display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original none (tabletas) */
     }
 
@@ -239,10 +324,36 @@ footer{
 
     /* 
        3. Cuadrícula de corredores en 1 columna x 8 filas (equipo.html)
-       Especificidad: 002 (2 elementos: main y section)
+       Especificidad: 012 (1 clase, 2 elementos: main y section)
     */
-    main section {
+    main section.alineacion {
         grid-template-columns: 1fr; /*ADVERTENCIA: redefinición de la propiedad con valor original repeat(2, 1fr) (tabletas) */
+    }
+
+    /*
+       Menos margen lateral en pantallas estrechas
+       Especificidad: 001 (1 elemento: main)
+    */
+    main {
+        padding: 0 1em 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0 2em 1em */
+    }
+
+    /*
+       4. Carrusel de fotografías de Flickr (index.html) a todo el ancho
+       Especificidad: 003 (3 elementos: article, h2 e img)
+    */
+    article h2 + img {
+        width: 100%;
+        height: auto;
+    }
+
+    /*
+       5. Mapa dinámico (etapa.html) a todo el ancho y algo más bajo
+       Especificidad: 003 (3 elementos: main, section y div)
+    */
+    main > section > div {
+        max-width: none; /*ADVERTENCIA: redefinición de la propiedad con valor original 800px */
+        height: 350px; /*ADVERTENCIA: redefinición de la propiedad con valor original 450px */
     }
 
 }

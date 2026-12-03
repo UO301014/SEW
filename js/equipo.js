@@ -105,7 +105,7 @@ class Equipo {
 
     // Añade la alineación, ordenada por dorsal, a la sección de corredores
     mostrarAlineacion() {
-        const seccionAlineacion = document.querySelector("main section:last-of-type");
+        const seccionAlineacion = document.querySelector("main section.alineacion");
         if (!seccionAlineacion) {
             return;
         }
@@ -129,7 +129,6 @@ miEquipo.rellenarAtributos("Phil West", "UCI WorldTeam",
 
 // Crear elemento <section> y encabezado <h3>
 const nuevaSeccion = document.createElement("section");
-nuevaSeccion.className = "informacion";
 const encabezadoH3 = document.createElement("h3");
 encabezadoH3.textContent = `${miEquipo.datosBasicos()} (${miEquipo.getPais()})`;
 

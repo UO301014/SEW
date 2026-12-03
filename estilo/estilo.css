@@ -102,20 +102,20 @@ mark{
 }
 
 /*Especifidad 003*/
-search + nav > ol {
+body > nav > ol {
   list-style: none;
   font-size: 0.85em;
   padding: 0;
-  margin: 10px 20px;
+  margin: 10px 2rem; /* 2rem: mismo margen lateral que el contenido principal */
 }
 
 /*Especifidad 004*/
-search + nav > ol > li{
+body > nav > ol > li{
   display: inline;
 }
 
 /*Especifidad 014*/
-search + nav > ol > li:last-child{
+body > nav > ol > li:last-child{
   font-weight: bold;
 } 
 
@@ -126,17 +126,17 @@ main section.detalle ul li:first-child{
 }
 
 /*Especifidad 024*/
-main section:first-of-type ul li:nth-child(3){
+main section.detalle ul li:nth-child(3){
   font-size: 1.5em;
 }
 
 /*Especifidad 024*/
-main section:first-of-type ul li:nth-child(4){
+main section.detalle ul li:nth-child(4){
   font-weight: bold;
 }
 
 /* Especificidad: 012 */
-main section:nth-of-type(4) > * {
+main section.multimedia > * {
     margin-bottom: 15px; 
 }
 

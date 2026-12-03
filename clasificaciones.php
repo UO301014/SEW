@@ -7,7 +7,7 @@
     <title>LaVuelta2026:Clasificaciones</title>
 
     <meta name="author" content="Daniel Suárez Sánchez" />
-    <meta name="description" content="Documento clasificaciones.html del proyecto LaVuelta2026" />
+    <meta name="description" content="Documento clasificaciones.php del proyecto LaVuelta2026" />
    
     <meta name ="viewport" content ="width=device-width, initial-scale=1.0" />
 
@@ -20,7 +20,7 @@
 </head>
 
 <body>
-   <!-- contenido de clasificaciones.html  -->
+   <!-- contenido de clasificaciones.php  -->
     <header>
         <h1><a href="index.html">LaVuelta2026</a></h1>
         <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
@@ -30,16 +30,20 @@
             <a title="Equipo" href="equipo.html">Equipo</a>
             <a title="Etapa" href="etapa.html">Etapa</a>
             <a title="Meteorologia" href="meteorologia.html">Meteorologia</a>
-            <a title="Clasificaciones" href="clasificaciones.html" aria-current="page">Clasificaciones</a>
+            <a title="Clasificaciones" href="clasificaciones.php" aria-current="page">Clasificaciones</a>
             <a title="Juegos" href="juegos.html">Juegos</a>
             <a title="Ayuda al usuario" href="ayuda.html">Ayuda</a>
         </nav>
     </header>
 
-    <search aria-label="Buscador">
-        <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="32" height="32" /></label>
-        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
-    </search>
+    <!-- Herramientas -->
+    <div>
+        <search aria-label="Buscador">
+            <label for="busqueda"><img src="multimedia/buscador.png" alt="icono lupa" width="16" height="16" /></label>
+            <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+        </search> 
+        <a href="php/admin.php" title="Zona de administración"><img src="multimedia/admin.png" alt="icono admin" width="16" height="16" /> Admin</a>
+    </div>
 
     <nav aria-label="migas">
         <ol>

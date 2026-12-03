@@ -23,17 +23,17 @@
     </referencias>
         
     <fotografias>
-        <fotografia>salida_monaco.jpg</fotografia>
-        <fotografia>tunel_de_Fairmont.jpg</fotografia>
-        <fotografia>yates_con_corredor</fotografia>
+        <fotografia>multimedia/salida_monaco.jpg</fotografia>
+        <fotografia>multimedia/tunel_de_Fairmont.jpg</fotografia>
+        <fotografia>multimedia/yates_con_corredor.jpg</fotografia>
     </fotografias>
 
     <videos>
-        <video>red_jersey_minute.mp4</video>
+        <video>multimedia/red_jersey_minute.mp4</video>
     </videos>
 
     <sonidos>
-        <sonido>podcast.mp3</sonido>
+        <sonido>multimedia/podcast.mp3</sonido>
     </sonidos>
 
    <salida_coord>
