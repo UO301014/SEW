@@ -102,6 +102,12 @@ main fieldset{
     min-width: 0;
 }
 
+/* Las tablas de clasificaciones (texto preformateado) se desplazan dentro de su caja en pantallas estrechas */
+/*Especificidad: 002*/
+main pre{
+    overflow-x: auto;
+}
+
 /*
     Galería multimedia de la etapa (generada por etapa.js con la clase galeria):
     fotografías, vídeo y audio repartidos en filas con separación entre ellos
@@ -252,7 +258,7 @@ footer{
     /*Especificidad: 001, 002*/
     header, div:has(search) {
         flex-direction: column;
-        gap: 1em; /* Añade separación entre el título y el menú */
+        gap: 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em en div:has(search); en header añade separación entre el título y el menú; el validador también avisa en la línea 0 por row-gap y column-gap */
     }
 
     /* Menú de navegación cerrado hasta que se pulsa el botón */
@@ -294,34 +300,20 @@ footer{
 /* ================================================== */
 @media (max-width: 768px) {
 
-    /* 1. Asegurar que las migas de pan permanezcan ocultas */
+    /* Las migas de pan, el menú cerrado y el botón ☰ ya se definen en la media query
+       de tabletas, que también se aplica en móviles: aquí solo se cambia lo que varía */
 
-    /*Especificidad: 002*/
-    body > nav {
-        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original none (tabletas) */
-    }
-
-    /* 2. Menú de navegación oculto hasta que se pulsa el botón */
-
-    /*Especificidad: 002*/
-    header nav {
-        display: none; /*ADVERTENCIA: redefinición de la propiedad con valor original none (tabletas) */
-    }
-
-    /* Menú abierto: opciones en columna con espacio para pulsarlas */
+    /* 1. Menú abierto: más espacio entre opciones para pulsarlas con el dedo */
 
     /*Especificidad: 012*/
     header nav.abierto {
-        display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original flex (tabletas) */
-        flex-direction: column; /*ADVERTENCIA: redefinición de la propiedad con valor original column (tabletas) */
         gap: 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0.75em (tabletas); el validador también avisa en la línea 0 por row-gap y column-gap, que son las propiedades que forman gap */
     }
 
-    /* Botón del menú visible en móviles */
+    /* 2. Botón del menú algo más separado del menú */
 
     /*Especificidad: 002*/
     header > button {
-        display: block; /*ADVERTENCIA: redefinición de la propiedad con valor original block (tabletas) */
         margin-bottom: 0.75em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0.5em (tabletas) */
     }
 

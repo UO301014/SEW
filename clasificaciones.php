@@ -1,5 +1,14 @@
+<?php
+//Declarar el uso estricto de tipos
+declare(strict_types=1);
+//Cargar controladorClasificaciones.php
+require_once 'php/controladorClasificaciones.php';
+//Crear instancia de la clase ControladorClasificaciones
+$controlador = new ControladorClasificaciones();
+//Invocar al metodo para obtener el contenido que se incorpora a <main> de Clasificaciones
+$contenidoMain = $controlador->obtenerContenidoMain();
+?>
 <!DOCTYPE HTML>
-
 <html lang="es">
 <head>
     <!-- Datos que describen el documento -->
@@ -54,7 +63,7 @@
     </nav>
 
     <main>
-        <h2>Clasificaciones</h2>
+        <?= $contenidoMain ?>
     </main>
     
     <footer>

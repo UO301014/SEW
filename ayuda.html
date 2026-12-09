@@ -87,18 +87,25 @@
 
         <section>
             <h3>Clasificaciones</h3>
-            <p>Página dedicada a presentar los resultados y posiciones de la carrera, estructurando las tablas de tiempos y puntuaciones mediante un marcado HTML semántico y accesible.</p>
+            <p>Esta página se genera en el servidor con PHP a partir de la base de datos MySQL de LaVuelta2026. Muestra, tras la última etapa cargada (la Etapa 1, Monaco > Monaco), tres clasificaciones: la de la etapa, la general individual (con las bonificaciones y penalizaciones aplicadas y sin los corredores que han abandonado) y la general por equipos, que suma en cada etapa los tres mejores tiempos de cada equipo.</p>
+            <p>Si la base de datos todavía no tiene clasificaciones cargadas, la página lo indica con un aviso en lugar de las tablas.</p>
         </section>
 
         <section>
             <h3>Juegos</h3>
-            <p>Incluye un formulario interactivo compuesto por 10 preguntas diseñado para poner a prueba los conocimientos del usuario sobre la etapa de Mónaco. Utiliza diversos controles semánticos (deslizadores, selectores, casillas y botones) para interactuar con el visitante.</p>
+            <p>Incluye un formulario interactivo compuesto por 11 preguntas diseñado para poner a prueba los conocimientos del usuario sobre la etapa de Mónaco. Utiliza diversos controles semánticos (campos numéricos y de fecha, desplegables, botones de opción, un deslizador y un área de texto) para interactuar con el visitante.</p>
             <p>Al pulsar "Enviar respuestas" se corrigen las respuestas en la propia página y debajo del formulario aparece la puntuación obtenida, junto con la dureza y la descripción que el usuario ha dado a la etapa.</p>
         </section>
 
         <section>
+            <h3>Admin</h3>
+            <p>Junto al buscador, en todas las páginas, está el enlace Admin, que lleva a la zona privada de administración. Para entrar hay que iniciar sesión con el usuario y la contraseña del administrador; sin sesión iniciada no se puede realizar ninguna operación.</p>
+            <p>Una vez dentro se puede crear, borrar o reinicializar la base de datos, cargar las etapas (desde un archivo CSV), los equipos y corredores (JSON) y los abandonos (XML), y obtener de la web oficial de La Vuelta las clasificaciones hasta la etapa indicada. El resultado de cada operación aparece en el apartado "Mensajes de las acciones".</p>
+        </section>
+
+        <section>
             <h3>Ayuda</h3>
-            <p>El propósito de esta sección es proporcionar a los usuarios una guía rápida y accesible sobre la estructura y navegación del sitio web de La Vuelta 2026. Aquí se explica detalladamente qué tipo de información o interactividad puede encontrar el visitante en cada uno de los apartados principales (Ciclista, Equipo, Etapa, Meteorología, Clasificaciones y Juegos), facilitando así una experiencia de usuario más intuitiva y fluida.</p>
+            <p>El propósito de esta sección es proporcionar a los usuarios una guía rápida y accesible sobre la estructura y navegación del sitio web de La Vuelta 2026. Aquí se explica detalladamente qué tipo de información o interactividad puede encontrar el visitante en cada uno de los apartados principales (Ciclista, Equipo, Etapa, Meteorología, Clasificaciones, Juegos y Admin), facilitando así una experiencia de usuario más intuitiva y fluida.</p>
             <p>En todas las páginas hay un buscador debajo de la cabecera: al escribir un texto y pulsar la lupa o la tecla Intro se resaltan en amarillo todas las apariciones de ese texto en la página. En tabletas y móviles el menú de navegación se oculta y se abre o cierra con el botón ☰ de la cabecera.</p>
         </section>
     </main>
