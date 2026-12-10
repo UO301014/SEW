@@ -73,6 +73,13 @@ main section:has(article img) > h3{
     width: 100%;         /* Asegura que tome todo el espacio */
 }
 
+/* Cada tarjeta de corredor tiene el ancho de su texto más largo: se centra su contenido
+   para que nombre, icono, dorsal y datos queden alineados en el mismo eje en todas las tarjetas */
+/*Especificidad: 005*/
+main section:has(article img) > article{
+    text-align: center;
+}
+
 /*
     Ningún contenido del main puede ser más ancho que la pantalla
     (vídeo y audio de ciclista.html, formulario de juegos.html, selector de archivo de etapa.html)
