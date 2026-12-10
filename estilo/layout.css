@@ -173,6 +173,7 @@ header{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1em; /* separación entre el título y el menú (en tabletas y móviles, al ponerse en columna) */
     padding: 1em 2em;
 }
 
@@ -258,7 +259,6 @@ footer{
     /*Especificidad: 001, 002*/
     header, div:has(search) {
         flex-direction: column;
-        gap: 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 1em en div:has(search); en header añade separación entre el título y el menú; el validador también avisa en la línea 0 por row-gap y column-gap */
     }
 
     /* Menú de navegación cerrado hasta que se pulsa el botón */
@@ -276,7 +276,7 @@ footer{
     header nav.abierto {
         display: flex; /*ADVERTENCIA: redefinición de la propiedad con valor original none */
         flex-direction: column;
-        gap: 0.75em;
+        row-gap: 0.75em; /* en columna solo hace falta la separación entre filas */
     }
 
     /* Botón del menú visible en tabletas */
@@ -307,7 +307,7 @@ footer{
 
     /*Especificidad: 012*/
     header nav.abierto {
-        gap: 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0.75em (tabletas); el validador también avisa en la línea 0 por row-gap y column-gap, que son las propiedades que forman gap */
+        row-gap: 1em; /*ADVERTENCIA: redefinición de la propiedad con valor original 0.75em (tabletas) */
     }
 
     /* 2. Botón del menú algo más separado del menú */
