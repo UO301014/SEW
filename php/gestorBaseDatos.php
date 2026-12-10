@@ -186,6 +186,11 @@ class GestorBaseDatos
             $sentencia->close();
 
             return "Etapas cargadas desde etapas.csv: $insertadas.";
+        } catch (mysqli_sql_exception $e) {
+            if ($e->getCode() === 1062) { /* Clave primaria duplicada */
+                return "Las etapas ya estaban cargadas. Reinicializa la base de datos antes de volver a cargarlas.";
+            }
+            return "Error al cargar las etapas (CSV): " . $e->getMessage();
         } catch (Exception $e) {
             return "Error al cargar las etapas (CSV): " . $e->getMessage();
         } finally {
@@ -238,6 +243,11 @@ class GestorBaseDatos
             $sentenciaCorredor->close();
 
             return "Cargados desde lavuelta.json: $numEquipos equipos y $numCorredores corredores.";
+        } catch (mysqli_sql_exception $e) {
+            if ($e->getCode() === 1062) { /* Clave primaria duplicada */
+                return "Los equipos y corredores ya estaban cargados. Reinicializa la base de datos antes de volver a cargarlos.";
+            }
+            return "Error al cargar equipos y corredores (JSON): " . $e->getMessage();
         } catch (Exception $e) {
             return "Error al cargar equipos y corredores (JSON): " . $e->getMessage();
         } finally {
@@ -275,6 +285,14 @@ class GestorBaseDatos
             $sentencia->close();
 
             return "Abandonos cargados desde abandonos.xml: $insertados.";
+        } catch (mysqli_sql_exception $e) {
+            if ($e->getCode() === 1062) { /* Clave primaria duplicada */
+                return "Los abandonos ya estaban cargados. Reinicializa la base de datos antes de volver a cargarlos.";
+            }
+            if ($e->getCode() === 1452) { /* Clave foránea inexistente */
+                return "No se pueden cargar los abandonos: carga antes las etapas (CSV) y los equipos y corredores (JSON).";
+            }
+            return "Error al cargar los abandonos (XML): " . $e->getMessage();
         } catch (Exception $e) {
             return "Error al cargar los abandonos (XML): " . $e->getMessage();
         } finally {
