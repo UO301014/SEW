@@ -150,7 +150,7 @@ class EtapaAltimetria:
     # Dimensiones del lienzo y márgenes (en píxeles)
     ANCHO = 1000
     ALTO = 400
-    ANCHO_VISIBLE = 640       # ancho con el que se muestra en la web
+    ANCHO_VISIBLE = 1000      # ancho con el que se muestra en la web
     MARGEN_IZQ = 100          # escala de altitud y nombre de la salida
     MARGEN_DER = 45           # nombre de la meta
     MARGEN_SUP = 60           # escudos de salida y meta
@@ -374,7 +374,7 @@ class EtapaAltimetria:
         etapa = EtapaAltimetria(archivo_entrada)
         etapa.leer_datos()
 
-        # 2. Creamos el SVG (con viewBox y ancho visible de 640 px) y dibujamos el perfil
+        # 2. Creamos el SVG (con viewBox y ancho visible de 1000 px) y dibujamos el perfil
         nuevoSVG = Svg(EtapaAltimetria.ANCHO, EtapaAltimetria.ALTO, EtapaAltimetria.ANCHO_VISIBLE)
         etapa.dibujar(nuevoSVG)
 
