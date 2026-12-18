@@ -158,9 +158,13 @@ class Etapa {
     generarAltimetria() {
         const seccion = $("<section>");
         seccion.append($("<h3>").text("Altimetría"));
-        seccion.append($("<img>")
+        // En móviles la figura se desliza en horizontal (layout.css);
+        // tabindex permite desplazarla también con el teclado
+        const figura = $("<figure>").attr("tabindex", "0");
+        figura.append($("<img>")
             .attr("src", "xml/altimetria.svg")
             .attr("alt", "Gráfico de altimetría de la etapa"));
+        seccion.append(figura);
         $("main").append(seccion);
     }
 

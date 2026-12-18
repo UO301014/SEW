@@ -157,6 +157,16 @@ main > section > div{
 }
 
 /*
+    Altimetría (etapa.js): si el gráfico es más ancho que la pantalla se desliza dentro de la figura
+*/
+
+/*Especificidad: 003*/
+main > section > figure{
+    margin: 0;
+    overflow-x: auto;
+}
+
+/*
     Posicionamiento general del proyecto (Grid con áreas)
 */
 
@@ -354,4 +364,10 @@ footer{
         height: 350px; /*ADVERTENCIA: redefinición de la propiedad con valor original 450px */
     }
 
+    /* 6. Altimetría (etapa.html) a su tamaño real, para que se lean los textos: se desliza con el dedo */
+
+    /*Especificidad: 004*/
+    main > section > figure > img {
+        max-width: none;
+    }
 }
