@@ -304,6 +304,13 @@ footer{
         margin-bottom: 0.5em;
     }
 
+    /* La palabra "Menú" junto al icono: en las pruebas de usabilidad costaba reconocer el botón solo con ☰ */
+
+    /*Especificidad: 003*/
+    header > button::after {
+        content: " Menú";
+    }
+
     /* 3. Cuadrícula de corredores en 2 columnas x 4 filas (equipo.html) */
 
     /*Especificidad: 004*/

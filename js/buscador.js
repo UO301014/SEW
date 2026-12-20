@@ -2,10 +2,12 @@ class Buscador {
     // Atributos públicos
     lupa;
     campo;
+    aviso;
 
     constructor() {
         this.lupa = document.querySelector("search label img");
         this.campo = document.querySelector("search input");
+        this.aviso = null;
 
         if (this.lupa) {
             this.lupa.addEventListener("click", this.buscar.bind(this));
@@ -64,9 +66,40 @@ class Buscador {
             fragmento.append(nodoTexto.textContent.slice(ultimaPosicion));
             nodoTexto.replaceWith(fragmento);
         });
+
+        // 6) Se informa del resultado y se baja hasta la primera aparición
+        this.avisar(texto);
+        this.mostrar_primero();
+    }
+
+    // Escribe junto al buscador cuántas veces aparece el texto en la página
+    avisar(texto) {
+        if (!this.aviso) {
+            // <output> se anuncia en los lectores de pantalla al cambiar
+            this.aviso = document.createElement("output");
+            document.querySelector("search").after(this.aviso);
+        }
+        const total = document.querySelectorAll("mark").length;
+        if (total === 0) {
+            this.aviso.textContent = `«${texto}» no aparece en esta página`;
+        } else {
+            this.aviso.textContent = total === 1 ? "1 resultado" : `${total} resultados`;
+        }
+    }
+
+    // Desplaza la página hasta el primer resultado, con preferencia por el contenido
+    // principal (el texto también puede estar en el menú o en las migas)
+    mostrar_primero() {
+        const primero = document.querySelector("main mark") ?? document.querySelector("mark");
+        if (primero) {
+            primero.scrollIntoView({ block: "center" });
+        }
     }
 
     limpiar_busqueda() {
+        if (this.aviso) {
+            this.aviso.textContent = "";
+        }
         document.querySelectorAll("mark").forEach(marca => {
             marca.replaceWith(document.createTextNode(marca.textContent));
         });

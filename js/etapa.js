@@ -2,30 +2,60 @@ class Etapa {
     // Atributos públicos
     xml;
     documento;
+    estado;
 
     constructor() {
         this.xml = null;
         this.documento = null;
+        // Mensaje sobre la carga del archivo (role="status": se anuncia en los lectores de pantalla)
+        this.estado = $("<p>").attr("role", "status");
+        $("#archivoXML").after(this.estado);
         $("#archivoXML").on("change", this.cargarArchivo.bind(this));
+        $("#archivoXML").on("cancel", this.avisarSinArchivo.bind(this));
+        this.avisarSinArchivo();
+    }
+
+    avisarSinArchivo() {
+        this.estado.text("Todavía no se ha cargado ningún archivo. Elige etapaEsquema.xml para ver la etapa.");
     }
 
     // Lee con el API File el archivo XML elegido por el usuario
     cargarArchivo(evento) {
         const archivo = evento.target.files[0];
         if (!archivo) {
+            this.avisarSinArchivo();
             return;
         }
         const lector = new FileReader();
         lector.onload = () => {
             this.xml = lector.result;
-            this.procesarXML();
+            if (this.esEtapa()) {
+                this.procesarXML();
+                this.estado.text(`Archivo ${archivo.name} cargado correctamente.`);
+            } else {
+                this.rechazarArchivo(archivo.name);
+            }
         };
+        lector.onerror = () => this.rechazarArchivo(archivo.name);
         lector.readAsText(archivo);
     }
 
-    procesarXML() {
-        this.documento = $($.parseXML(this.xml));
+    // Comprueba que el texto leído es un XML correcto con los datos de una etapa
+    esEtapa() {
+        try {
+            this.documento = $($.parseXML(this.xml));
+        } catch (error) {
+            return false;
+        }
+        return this.texto("numero") !== "" && /^\d{4}-\d{2}-\d{2}$/.test(this.texto("fecha"));
+    }
 
+    rechazarArchivo(nombre) {
+        this.estado.text(`No se ha podido cargar ${nombre}: no es un archivo de etapa válido. Elige etapaEsquema.xml.`);
+        $("#archivoXML").val("");   // permite volver a elegir el mismo archivo
+    }
+
+    procesarXML() {
         this.actualizarTitulo();
         this.generarInformacionGeneral();
         this.generarClasificaciones();
