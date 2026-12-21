@@ -7,11 +7,10 @@ class Etapa {
     constructor() {
         this.xml = null;
         this.documento = null;
-        // Mensaje sobre la carga del archivo (role="status": se anuncia en los lectores de pantalla)
+        // Párrafo para avisar al usuario de lo que pasa con el archivo (mejora de la tanda 2)
         this.estado = $("<p>").attr("role", "status");
         $("#archivoXML").after(this.estado);
         $("#archivoXML").on("change", this.cargarArchivo.bind(this));
-        $("#archivoXML").on("cancel", this.avisarSinArchivo.bind(this));
         this.avisarSinArchivo();
     }
 
@@ -36,18 +35,17 @@ class Etapa {
                 this.rechazarArchivo(archivo.name);
             }
         };
-        lector.onerror = () => this.rechazarArchivo(archivo.name);
         lector.readAsText(archivo);
     }
 
-    // Comprueba que el texto leído es un XML correcto con los datos de una etapa
+    // Comprueba que el archivo es un XML correcto y que tiene el número de la etapa
     esEtapa() {
         try {
             this.documento = $($.parseXML(this.xml));
         } catch (error) {
             return false;
         }
-        return this.texto("numero") !== "" && /^\d{4}-\d{2}-\d{2}$/.test(this.texto("fecha"));
+        return this.documento.find("numero").length > 0;
     }
 
     rechazarArchivo(nombre) {
@@ -68,28 +66,31 @@ class Etapa {
         this.limpiarSelector();
     }
 
+    // Devuelve el texto del primer elemento que cumple el selector
+    texto(selector, nodo) {
+        if (!nodo) {
+            nodo = this.documento;
+        }
+        return nodo.find(selector).first().text().trim();
+    }
+
     // Convierte una fecha AAAA-MM-DD en DD/MM/AAAA
     formatearFecha(fecha) {
-        const [anio, mes, dia] = fecha.split("-");
-        return `${dia}/${mes}/${anio}`;
+        const partes = fecha.split("-");
+        return `${partes[2]}/${partes[1]}/${partes[0]}`;
     }
 
-    // Convierte una duración ISO 8601 (PT10M57S) en texto legible
+    // Convierte una duración del XML (PT10M57S) en texto legible (10 min 57 s)
     formatearDuracion(duracion) {
-        const partes = duracion.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
-        if (!partes) {
-            return duracion;
-        }
-        const [, h, m, s] = partes;
-        const texto = [];
-        if (h) texto.push(`${h} h`);
-        if (m) texto.push(`${m} min`);
-        texto.push(`${s ?? 0} s`);
-        return texto.join(" ");
+        return duracion.replace("PT", "").replace("H", " h ").replace("M", " min ").replace("S", " s").trim();
     }
 
-    texto(selector, contexto = this.documento) {
-        return contexto.find(selector).first().text().trim();
+    // Texto con las coordenadas de un punto (salida o meta)
+    coordenadas(nodo) {
+        const longitud = this.texto("longitud_coord", nodo);
+        const latitud = this.texto("latitud_coord", nodo);
+        const altitud = this.texto("altitud_coord", nodo);
+        return `latitud ${latitud}, longitud ${longitud}, altitud ${altitud} m`;
     }
 
     actualizarTitulo() {
@@ -101,21 +102,14 @@ class Etapa {
     }
 
     generarInformacionGeneral() {
-        const coordenadas = (nodo) => {
-            const lon = this.texto("longitud_coord", nodo);
-            const lat = this.texto("latitud_coord", nodo);
-            const alt = this.texto("altitud_coord", nodo);
-            return `latitud ${lat}, longitud ${lon}, altitud ${alt} m`;
-        };
-
         const seccion = $("<section>");
         seccion.append($("<h3>").text("Datos"));
 
         const datos = $("<ul>");
         datos.append($("<li>").text(`Longitud: ${this.texto("longitud")} km`));
         datos.append($("<li>").text(`Desnivel: ${this.texto("desnivel")} m`));
-        datos.append($("<li>").text(`Coordenadas de la salida: ${coordenadas(this.documento.find("salida_coord"))}`));
-        datos.append($("<li>").text(`Coordenadas de la meta: ${coordenadas(this.documento.find("llegada_coord"))}`));
+        datos.append($("<li>").text(`Coordenadas de la salida: ${this.coordenadas(this.documento.find("salida_coord"))}`));
+        datos.append($("<li>").text(`Coordenadas de la meta: ${this.coordenadas(this.documento.find("llegada_coord"))}`));
         datos.append($("<li>").text(`Tiempo del ganador: ${this.formatearDuracion(this.texto("tiempo_ganador"))}`));
         seccion.append(datos);
 
@@ -135,29 +129,30 @@ class Etapa {
         const seccion = $("<section>");
         seccion.append($("<h3>").text("Clasificaciones"));
 
-        const lista = (titulo, selector, nombre, detalle) => {
-            seccion.append($("<h4>").text(titulo));
-            const ol = $("<ol>");
-            this.documento.find(selector).each((indice, nodo) => {
-                const elemento = $(nodo);
-                let texto = this.texto(nombre, elemento);
-                if (detalle) {
-                    texto += ` (${this.texto(detalle, elemento)})`;
-                }
-                const diferencia = this.texto("diferencia_tiempo", elemento);
-                if (diferencia) {
-                    texto += ` +${this.formatearDuracion(diferencia)}`;
-                }
-                ol.append($("<li>").text(texto));
-            });
-            seccion.append(ol);
-        };
-
-        lista("Clasificación de la etapa", "corredor_etapa", "nombre_corredor", "equipo");
-        lista("Clasificación general", "corredor_general", "nombre_corredor", "equipo");
-        lista("Clasificación general por equipos", "equipo_c", "nombre_equipo", null);
+        this.generarLista(seccion, "Clasificación de la etapa", "corredor_etapa", "nombre_corredor", "equipo");
+        this.generarLista(seccion, "Clasificación general", "corredor_general", "nombre_corredor", "equipo");
+        this.generarLista(seccion, "Clasificación general por equipos", "equipo_c", "nombre_equipo", null);
 
         $("main").append(seccion);
+    }
+
+    // Añade a la sección un <h4> y una lista ordenada con una clasificación
+    generarLista(seccion, titulo, selector, nombre, detalle) {
+        seccion.append($("<h4>").text(titulo));
+        const lista = $("<ol>");
+        this.documento.find(selector).each((indice, nodo) => {
+            const elemento = $(nodo);
+            let texto = this.texto(nombre, elemento);
+            if (detalle) {
+                texto += ` (${this.texto(detalle, elemento)})`;
+            }
+            const diferencia = this.texto("diferencia_tiempo", elemento);
+            if (diferencia) {
+                texto += ` +${this.formatearDuracion(diferencia)}`;
+            }
+            lista.append($("<li>").text(texto));
+        });
+        seccion.append(lista);
     }
 
     generarMultimedia() {
@@ -166,7 +161,8 @@ class Etapa {
 
         this.documento.find("fotografia").each((indice, nodo) => {
             const ruta = $(nodo).text().trim();
-            const nombre = ruta.split("/").pop().replace(/\.\w+$/, "").replaceAll("_", " ");
+            // multimedia/salida_monaco.jpg -> salida monaco
+            const nombre = ruta.split("/")[1].split(".")[0].split("_").join(" ");
             seccion.append($("<img>").attr("src", ruta).attr("alt", `Fotografía de la etapa: ${nombre}`));
         });
 
@@ -237,32 +233,20 @@ class CargadorKML {
             });
     }
 
-    // Guarda todos los puntos [latitud, longitud] y el punto de salida
+    // Guarda todos los puntos [latitud, longitud] del KML y el punto de salida
     procesarArchivoKML() {
         const documento = new DOMParser().parseFromString(this.xml, "application/xml");
 
-        // Un elemento <coordinates> puede tener varios puntos "lon,lat,alt" separados
-        // por espacios o saltos de línea (como el de la LineString del recorrido)
-        const leerCoordenadas = (nodo) => nodo.textContent.trim().split(/\s+/).map(tupla => {
-            const [lon, lat] = tupla.split(",").map(Number);
-            return [lat, lon];
+        // Cada <Point> tiene un <coordinates> con "longitud,latitud,altitud"
+        documento.querySelectorAll("Point coordinates").forEach(nodo => {
+            const valores = nodo.textContent.trim().split(",");
+            const longitud = Number(valores[0]);
+            const latitud = Number(valores[1]);
+            this.puntos_kml.push([latitud, longitud]);
         });
 
-        // El recorrido completo, de la salida a la meta, está en la LineString.
-        // Si el KML no la tuviera, se usan los puntos sueltos en su orden.
-        const linea = documento.querySelector("LineString coordinates");
-        if (linea) {
-            this.puntos_kml = leerCoordenadas(linea);
-        } else {
-            this.puntos_kml = [];
-            documento.querySelectorAll("Point coordinates").forEach(nodo => {
-                this.puntos_kml.push(...leerCoordenadas(nodo));
-            });
-        }
-
-        // Punto de salida: el primer Point del KML (o el primero del recorrido)
-        const puntoSalida = documento.querySelector("Point coordinates");
-        this.salida = puntoSalida ? leerCoordenadas(puntoSalida)[0] : this.puntos_kml[0];
+        // El primer punto del KML es la salida de la etapa
+        this.salida = this.puntos_kml[0];
     }
 
     // Mapa dinámico de Leaflet con la ruta y un marcador en la salida

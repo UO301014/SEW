@@ -30,10 +30,8 @@ class Buscador {
             return;
         }
 
-        // 1) Expresión regular global e insensible a mayúsculas/minúsculas.
-        //    Se escapan los caracteres especiales para buscar el texto tal cual.
-        const textoEscapado = texto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const regexp = new RegExp(textoEscapado, "gi");
+        // 1) Expresión regular global e insensible a mayúsculas/minúsculas
+        const regexp = new RegExp(texto, "gi");
 
         // 2) Nodos de texto del body
         const recorrido = document.createTreeWalker(document.querySelector("body"), NodeFilter.SHOW_TEXT);
@@ -50,21 +48,15 @@ class Buscador {
             nodo = recorrido.nextNode();
         }
 
-        // 5) Se resalta cada aparición con <mark>.
-        //    Se sustituye solo el nodo de texto (no el innerHTML del padre)
-        //    para no perder los elementos hermanos, como enlaces o imágenes.
-        resultados.forEach(nodoTexto => {
-            const fragmento = document.createDocumentFragment();
-            let ultimaPosicion = 0;
-            for (const coincidencia of nodoTexto.textContent.matchAll(regexp)) {
-                fragmento.append(nodoTexto.textContent.slice(ultimaPosicion, coincidencia.index));
+        // 5) Se resalta cada aparición con <mark>
+        resultados.forEach(node => {
+            const partes = node.textContent.split(new RegExp(`(${texto})`, "gi"));
+            node.replaceWith(...partes.map((parte, indice) => {
+                if (indice % 2 === 0) return document.createTextNode(parte);
                 const marca = document.createElement("mark");
-                marca.textContent = coincidencia[0];
-                fragmento.append(marca);
-                ultimaPosicion = coincidencia.index + coincidencia[0].length;
-            }
-            fragmento.append(nodoTexto.textContent.slice(ultimaPosicion));
-            nodoTexto.replaceWith(fragmento);
+                marca.textContent = parte;
+                return marca;
+            }));
         });
 
         // 6) Se informa del resultado y se baja hasta la primera aparición
@@ -90,7 +82,10 @@ class Buscador {
     // Desplaza la página hasta el primer resultado, con preferencia por el contenido
     // principal (el texto también puede estar en el menú o en las migas)
     mostrar_primero() {
-        const primero = document.querySelector("main mark") ?? document.querySelector("mark");
+        let primero = document.querySelector("main mark");
+        if (!primero) {
+            primero = document.querySelector("mark");
+        }
         if (primero) {
             primero.scrollIntoView({ block: "center" });
         }

@@ -106,13 +106,18 @@ class Equipo {
     // Añade la alineación, ordenada por dorsal, a la sección de corredores
     mostrarAlineacion() {
         // Sección cuyo encabezado es "Alineación de corredores"
-        const seccionAlineacion = [...document.querySelectorAll("main section")]
-            .find(seccion => seccion.querySelector("h3")?.textContent.includes("Alineación"));
+        let seccionAlineacion = null;
+        document.querySelectorAll("main section").forEach(seccion => {
+            const encabezado = seccion.querySelector("h3");
+            if (encabezado && encabezado.textContent.includes("Alineación")) {
+                seccionAlineacion = seccion;
+            }
+        });
         if (!seccionAlineacion) {
             return;
         }
-        const ordenados = [...this.alineacion].sort((a, b) => a.getDorsal() - b.getDorsal());
-        ordenados.forEach(ciclista => {
+        this.alineacion.sort((a, b) => a.getDorsal() - b.getDorsal());
+        this.alineacion.forEach(ciclista => {
             const articulo = `<article>
                 <h4>${ciclista.getNombreCompleto()}</h4>
                 <img src="multimedia/icono_cilcista.png" alt="Icono de corredor" />
